@@ -33,8 +33,14 @@ netlify link
 
 4. Then, run the Next.js development server via Netlify CLI:
 
+- to start the development server:
 ```bash
 netlify dev
+```
+
+- to clear Next cache :
+```bash
+rm -rf .next
 ```
 
 If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
