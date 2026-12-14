@@ -39,6 +39,9 @@ yarn-error.log*
 # Local Netlify folder
 .netlify
 
+# Local Drupal film exports
+/exports/
+
 TODOS.md
 
 .idea/

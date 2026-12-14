@@ -1,0 +1,85 @@
+{
+  "data": {
+    "type": "node--film",
+    "id": "film-a",
+    "attributes": {
+      "drupal_internal__nid": 12,
+      "title": "Film A",
+      "path": { "alias": "/film/mon-film" },
+      "created": "2025-01-01T12:00:00+00:00",
+      "changed": "2025-02-01T12:00:00+00:00",
+      "field_site_collection": "collection",
+      "field_site_visible": true,
+      "body": { "value": "Bonjour", "format": "basic_html", "processed": "<p>Bonjour &eacute;t&eacute; &amp; amis &#8217;</p>" },
+      "field_format": { "first": "16", "second": "mm" },
+      "field_url": { "uri": "https://example.org/film", "title": "Institution", "options": {} },
+      "field_url_interne": [
+        { "uri": "https://vimeo.com/123456789/abcdef", "title": "Vimeo", "options": {} }
+      ],
+      "field_notes": "Note interne",
+      "field_unknown_shape": { "unexpected": "kept" }
+    },
+    "relationships": {
+      "field_site_thematique": {
+        "data": { "type": "taxonomy_term--thematique", "id": "theme-1" }
+      },
+      "field_realisation": {
+        "data": [
+          { "type": "taxonomy_term--personne", "id": "person-1" },
+          { "type": "taxonomy_term--personne", "id": "person-2" }
+        ]
+      },
+      "field_site_photogramme": {
+        "data": {
+          "type": "file--file",
+          "id": "file-1",
+          "meta": { "alt": "Photogramme", "width": 1920, "height": 1080 }
+        }
+      },
+      "field_type_d_image": {
+        "data": { "type": "taxonomy_term--type_image", "id": "image-type-1" }
+      },
+      "field_films_relies": {
+        "data": [{ "type": "node--film", "id": "film-b" }]
+      },
+      "field_langue": { "data": null },
+      "field_lieux": { "data": [] },
+      "node_type": { "data": { "type": "node_type--node_type", "id": "film-type" } }
+    },
+    "links": {
+      "self": { "href": "https://drupal.example/jsonapi/node/film/film-a" }
+    }
+  },
+  "included": [
+    {
+      "type": "taxonomy_term--thematique",
+      "id": "theme-1",
+      "attributes": { "name": "Cinéma québécois" }
+    },
+    {
+      "type": "taxonomy_term--personne",
+      "id": "person-1",
+      "attributes": { "name": "Nom A" }
+    },
+    {
+      "type": "taxonomy_term--personne",
+      "id": "person-2",
+      "attributes": { "name": "Nom B" }
+    },
+    {
+      "type": "taxonomy_term--type_image",
+      "id": "image-type-1",
+      "attributes": { "name": "Photogramme" }
+    },
+    {
+      "type": "file--file",
+      "id": "file-1",
+      "attributes": {
+        "filename": "photogramme.jpg",
+        "filemime": "image/jpeg",
+        "filesize": 123456,
+        "uri": { "value": "public://photogramme.jpg", "url": "/sites/default/files/photogramme.jpg" }
+      }
+    }
+  ]
+}

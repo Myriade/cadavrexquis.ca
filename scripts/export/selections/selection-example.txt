@@ -1,0 +1,9 @@
+# Add one Drupal nid or film slug per line.
+# Lines beginning with # are comments.
+# 123
+# mon-film
+
+exploration-du-coeur-au-ralenti
+development-equilibrium-reactions
+sleep-and-dreaming-humans
+pouvoir-dattraction-de-la-reine-des-abeilles

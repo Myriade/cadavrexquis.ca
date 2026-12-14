@@ -1,0 +1,844 @@
+uuid: 96acca61-34bb-40bf-a9f0-1a081d8f823d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.film.body
+    - field.field.node.film.field_annees_de_production
+    - field.field.node.film.field_annees_de_sortie
+    - field.field.node.film.field_autres
+    - field.field.node.film.field_comite_d_ethique
+    - field.field.node.film.field_comite_d_ethique_notes
+    - field.field.node.film.field_commanditaires
+    - field.field.node.film.field_commentaires
+    - field.field.node.film.field_consultants
+    - field.field.node.film.field_cote
+    - field.field.node.film.field_credits_notes
+    - field.field.node.film.field_dates_de_production_estime
+    - field.field.node.film.field_descriptions_autres
+    - field.field.node.film.field_descriptions_cadavrexquis
+    - field.field.node.film.field_direction_de_la_photograph
+    - field.field.node.film.field_distribution
+    - field.field.node.film.field_duree
+    - field.field.node.film.field_edge_code
+    - field.field.node.film.field_effets_speciaux_et_animati
+    - field.field.node.film.field_emplacements
+    - field.field.node.film.field_emulsion
+    - field.field.node.film.field_fabricant
+    - field.field.node.film.field_films_relies
+    - field.field.node.film.field_format
+    - field.field.node.film.field_format_de_production
+    - field.field.node.film.field_institution_detentrice
+    - field.field.node.film.field_jeu
+    - field.field.node.film.field_langue
+    - field.field.node.film.field_langues
+    - field.field.node.film.field_liens_avec_d_autres_films
+    - field.field.node.film.field_lieux
+    - field.field.node.film.field_longueur_metrage
+    - field.field.node.film.field_longueur_nombre_de_bobines
+    - field.field.node.film.field_longueur_pietage
+    - field.field.node.film.field_montage
+    - field.field.node.film.field_musique
+    - field.field.node.film.field_narration
+    - field.field.node.film.field_notes
+    - field.field.node.film.field_numero_identification
+    - field.field.node.film.field_participation
+    - field.field.node.film.field_pays_origine
+    - field.field.node.film.field_personnes
+    - field.field.node.film.field_production
+    - field.field.node.film.field_ratio
+    - field.field.node.film.field_realisation
+    - field.field.node.film.field_resume_de_l_institution_de
+    - field.field.node.film.field_scenario
+    - field.field.node.film.field_site_collection
+    - field.field.node.film.field_site_photogramme
+    - field.field.node.film.field_site_thematique
+    - field.field.node.film.field_site_visible
+    - field.field.node.film.field_son
+    - field.field.node.film.field_son_sound
+    - field.field.node.film.field_statut_legal
+    - field.field.node.film.field_titre_attribue
+    - field.field.node.film.field_titre_de_serie
+    - field.field.node.film.field_titres_alternatifs
+    - field.field.node.film.field_traitement
+    - field.field.node.film.field_type_d_image
+    - field.field.node.film.field_url
+    - field.field.node.film.field_url_interne
+    - field.field.node.film.field_vedettes_matiere
+    - image.style.medium
+    - node.type.film
+  module:
+    - double_field
+    - field_group
+    - image
+    - link
+    - text
+third_party_settings:
+  field_group:
+    group_identification:
+      children:
+        - field_numero_identification
+      label: '1. Identification'
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_description_manifestation:
+      children:
+        - field_format
+        - field_son
+        - field_langues
+        - field_fabricant
+        - field_emulsion
+        - field_ratio
+        - field_type_d_image
+        - field_edge_code
+        - field_longueur_nombre_de_bobines
+        - field_longueur_metrage
+        - field_longueur_pietage
+        - field_duree
+        - field_institution_detentrice
+        - field_cote
+        - field_resume_de_l_institution_de
+        - field_url
+      label: '2. Description de la manifestation - Description of the film elements'
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: 'Une manifestation est un objet ou un support physique sur lequel est une œuvre est inscrite. Dans le cadre de ce projet, les manifestations seront des bobines ou des ensembles de bobines (les multiples bobines d’un long métrage, par exemple).'
+        required_fields: true
+    group_description_de_l_oeuvre_fi:
+      children:
+        - group_titres
+        - group_credits_credits
+        - group_donnees_de_production_prod
+      label: '3. Description de l’œuvre - Film work description'
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_titres:
+      children:
+        - title
+        - field_titre_attribue
+        - field_titres_alternatifs
+        - field_titre_de_serie
+      label: '3.1 Titres - Titles'
+      region: content
+      parent_name: group_description_de_l_oeuvre_fi
+      weight: 28
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: true
+        description: ''
+        required_fields: true
+    group_credits_credits:
+      children:
+        - field_production
+        - field_commanditaires
+        - field_distribution
+        - field_realisation
+        - field_scenario
+        - field_consultants
+        - field_narration
+        - field_direction_de_la_photograph
+        - field_son_sound
+        - field_musique
+        - field_montage
+        - field_effets_speciaux_et_animati
+        - field_jeu
+        - field_participation
+        - field_autres
+        - field_credits_notes
+      label: '3.2 Crédits - Credits'
+      region: content
+      parent_name: group_description_de_l_oeuvre_fi
+      weight: 29
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_donnees_de_production_prod:
+      children:
+        - field_pays_origine
+        - field_annees_de_production
+        - field_dates_de_production_estime
+        - field_annees_de_sortie
+        - field_format_de_production
+        - field_langue
+        - field_descriptions_cadavrexquis
+        - field_descriptions_autres
+      label: '3.3 Données de production - Production information'
+      region: content
+      parent_name: group_description_de_l_oeuvre_fi
+      weight: 30
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_4_vedettes_matieres:
+      children:
+        - field_vedettes_matiere
+        - field_lieux
+        - field_personnes
+      label: '4. Vedettes-matières - Subject headings'
+      region: content
+      parent_name: ''
+      weight: 4
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_5_traitement_et_statut:
+      children:
+        - field_traitement
+        - field_statut_legal
+        - field_comite_d_ethique
+        - field_comite_d_ethique_notes
+        - field_notes
+        - field_emplacements
+        - field_url_interne
+        - field_liens_avec_d_autres_films
+      label: '5. Traitement et statut - Treatment and status'
+      region: content
+      parent_name: ''
+      weight: 5
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: "Note : ce module est confidentiel pour les membres de l’équipe du projet.\r\n"
+        required_fields: true
+    group_6_commentaires:
+      children:
+        - field_commentaires
+      label: '6. Commentaires - Comments'
+      region: content
+      parent_name: ''
+      weight: 8
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        open: false
+        description: ''
+        required_fields: true
+    group_pour_le_site_public:
+      children:
+        - field_site_visible
+        - field_site_collection
+        - field_site_photogramme
+        - field_site_thematique
+        - field_films_relies
+        - sticky
+      label: '0. Pour le site public'
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: details
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        open: false
+        description: "Pour la section «À voir aussi», renseignez le champ «Liens avec d’autres films» au bas de la section 5.\r\nPour la vidéo à présenter au public depuis Vimeo, renseignez le champ «URL du film» dans le section 5.\r\n(À noter : les informations entrées ici seront visibles progressivement sur le site public, il peut y avoir des délais)"
+        required_fields: true
+id: node.film.default
+targetEntityType: node
+bundle: film
+mode: default
+content:
+  field_annees_de_production:
+    type: double_field
+    weight: 8
+    region: content
+    settings:
+      first:
+        type: textfield
+        label_display: block
+        size: 30
+        placeholder: ''
+        label: Ok
+        cols: 10
+        rows: 5
+      second:
+        type: textfield
+        label_display: block
+        size: 30
+        placeholder: ''
+        label: Ok
+        cols: 10
+        rows: 5
+      inline: true
+    third_party_settings: {  }
+  field_annees_de_sortie:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_autres:
+    type: entity_reference_autocomplete
+    weight: 52
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_comite_d_ethique:
+    type: options_select
+    weight: 9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_comite_d_ethique_notes:
+    type: text_textarea
+    weight: 10
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_commanditaires:
+    type: entity_reference_autocomplete
+    weight: 39
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_commentaires:
+    type: text_textarea
+    weight: 8
+    region: content
+    settings:
+      rows: 10
+      placeholder: ''
+    third_party_settings: {  }
+  field_consultants:
+    type: entity_reference_autocomplete
+    weight: 43
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_cote:
+    type: string_textfield
+    weight: 16
+    region: content
+    settings:
+      size: 80
+      placeholder: ''
+    third_party_settings: {  }
+  field_credits_notes:
+    type: string_textarea
+    weight: 53
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_dates_de_production_estime:
+    type: boolean_checkbox
+    weight: 9
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_descriptions_autres:
+    type: text_textarea
+    weight: 14
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_descriptions_cadavrexquis:
+    type: text_textarea
+    weight: 13
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_direction_de_la_photograph:
+    type: entity_reference_autocomplete
+    weight: 45
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_distribution:
+    type: entity_reference_autocomplete
+    weight: 40
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_duree:
+    type: string_textfield
+    weight: 14
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_edge_code:
+    type: double_field
+    weight: 10
+    region: content
+    settings:
+      first:
+        type: textfield
+        label_display: inline
+        size: 8
+        placeholder: ''
+        label: Ok
+        cols: 10
+        rows: 5
+      second:
+        type: textfield
+        label_display: inline
+        size: 8
+        placeholder: ''
+        label: Ok
+        cols: 10
+        rows: 5
+      inline: true
+    third_party_settings: {  }
+  field_effets_speciaux_et_animati:
+    type: entity_reference_autocomplete
+    weight: 49
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_emplacements:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_emulsion:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fabricant:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_films_relies:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_format:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_format_de_production:
+    type: options_select
+    weight: 11
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_institution_detentrice:
+    type: options_select
+    weight: 15
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_jeu:
+    type: entity_reference_autocomplete
+    weight: 50
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_langue:
+    type: options_buttons
+    weight: 12
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_langues:
+    type: options_buttons
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_liens_avec_d_autres_films:
+    type: link_default
+    weight: 14
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_lieux:
+    type: string_textfield
+    weight: 59
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_longueur_metrage:
+    type: number
+    weight: 12
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_longueur_nombre_de_bobines:
+    type: number
+    weight: 11
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_longueur_pietage:
+    type: number
+    weight: 13
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_montage:
+    type: entity_reference_autocomplete
+    weight: 48
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_musique:
+    type: entity_reference_autocomplete
+    weight: 47
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_narration:
+    type: entity_reference_autocomplete
+    weight: 44
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_notes:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_numero_identification:
+    type: string_textfield
+    weight: 26
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_participation:
+    type: entity_reference_autocomplete
+    weight: 51
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_pays_origine:
+    type: options_buttons
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_personnes:
+    type: entity_reference_autocomplete
+    weight: 61
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_production:
+    type: entity_reference_autocomplete
+    weight: 38
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_ratio:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_realisation:
+    type: entity_reference_autocomplete
+    weight: 41
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_resume_de_l_institution_de:
+    type: text_textarea
+    weight: 17
+    region: content
+    settings:
+      rows: 8
+      placeholder: ''
+    third_party_settings: {  }
+  field_scenario:
+    type: entity_reference_autocomplete
+    weight: 42
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_site_collection:
+    type: options_buttons
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_site_photogramme:
+    type: image_image
+    weight: 3
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: medium
+    third_party_settings: {  }
+  field_site_thematique:
+    type: options_buttons
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_site_visible:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_son:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_son_sound:
+    type: entity_reference_autocomplete
+    weight: 46
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_statut_legal:
+    type: options_select
+    weight: 8
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_titre_attribue:
+    type: boolean_checkbox
+    weight: 35
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_titre_de_serie:
+    type: string_textfield
+    weight: 37
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_titres_alternatifs:
+    type: string_textfield
+    weight: 36
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_traitement:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_type_d_image:
+    type: options_select
+    weight: 9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_url:
+    type: link_default
+    weight: 18
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_url_interne:
+    type: link_default
+    weight: 13
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_vedettes_matiere:
+    type: entity_reference_autocomplete
+    weight: 58
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 7
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  sticky:
+    type: boolean_checkbox
+    weight: 6
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 34
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Titre principal'
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 6
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  body: true
+  created: true
+  langcode: true
+  path: true
+  promote: true
+  translation: true

@@ -54,7 +54,7 @@ npm run lint
 GIT push to main on Github repo. It triggers a Netlify deployment.
 
 
-## Actions sur DB Drupal depuis migration
+## Actions sur DB Drupal depuis migration drupal version majeure 
 - Adaptation du node type Article pour les documents (renommé Document)
 - Ajout de deux nodes Documents tests
 
@@ -66,3 +66,23 @@ GIT push to main on Github repo. It triggers a Netlify deployment.
 - Semble-t-il que l'appel d'un premier useEffect avant tout rendu html, comme le fait TempProtectLayout dans sa plus simple expression, prévient le bogue d'hydratation React.
 
 Ref : https://nextjs.org/docs/messages/react-hydration-error
+
+## Exporting film JSON for AI training
+
+The local Node CLI exports selected Drupal `node--film` records to JSON. It is not part of the website or Netlify deployment and requires the Drupal URL, username, and password in the existing `.env` file.
+
+```bash
+npm run export:films -- --nid 12,48
+npm run export:films -- --collection cadavre_exquis --thematique "Cinéma québécois" --dry-run
+npm run export:films -- --file scripts/export/selections/selection-example.txt
+```
+
+Use `--nid` and `--slug` to select exact films, `--file` to load a reusable list, or `--all` to start with every film. Available filters are `--collection`, repeatable `--thematique`, `--year`, `--year-from`/`--year-to`, and `--visible true|false|all` (defaults to `true`). Selectors can be combined; filters apply together. `--dry-run` previews the selection without writing an export.
+
+Selection files may be `.txt` files with one nid or slug per line (`#` starts a comment), or `.json` files shaped like `{ "nids": [12], "slugs": ["mon-film"] }`. The example text file contains commented sample entries; replace them with the films you want.
+
+Exports are written to `exports/films-<timestamp>.json` by default; use `--out <path>` to choose another location. `/exports/` is gitignored. Exported records may contain internal notes and unlisted Vimeo links, so handle the files as sensitive data and do not commit or share them unintentionally.
+
+Once in a while, update the form structure from Drupal to ensure it remains consistent with the data. Go to the DRupal path `/admin/config/development/configuration/single/export/entity_form_display/node.film.default` to copy and paste the form structure in the file .junie/entity_form_display-node.film.default.yaml
+
+Each film’s `sections` array follows the Drupal data-entry form, including its nested subsections, French labels, field order, and help text. Two sections are left out of the export: section 5 (`group_5_traitement_et_statut`), which Drupal marks as confidential, and `Champs hors formulaire` (`hors_formulaire`), which holds the fields hidden from or absent in the form. The Vimeo link, which comes from section 5, is still exported in each film’s top-level `vimeo` block. To export a section again, remove its id from `EXCLUDED_SECTION_IDS` in `scripts/export/formStructure.mjs`.
